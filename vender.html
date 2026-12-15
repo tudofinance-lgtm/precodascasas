@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quanto vale a minha casa? Avaliação grátis com dados do INE</title>
+  <meta name="description" content="Saiba quanto vale a sua casa: estimativa com o preço a que as casas se vendem na sua freguesia, ajustada às características, e o preço a pôr no anúncio. Grátis, sem registo.">
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://precodascasas.pt/vender"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Quanto vale a minha casa? Estimativa com dados reais de venda (INE)"/>
+  <meta property="og:description" content="Estimativa do valor da sua casa a partir das vendas reais na zona, preço de anúncio sugerido e dicas para vender."/>
+  <meta property="og:url" content="https://precodascasas.pt/vender"/>
+  <meta property="og:locale" content="pt_PT"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Quanto vale a minha casa? — Dashboard Portugal","url":"https://precodascasas.pt/vender","applicationCategory":"FinanceApplication","inLanguage":"pt-PT","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Como é calculado o valor da minha casa?","acceptedAnswer":{"@type":"Answer","text":"Multiplicamos a área da casa pelo preço mediano por m² das casas efetivamente vendidas na freguesia ou concelho nos últimos 12 meses, segundo o INE, escolhendo a referência mais próxima (usada ou nova, apartamento, tipologia)."}},
+    {"@type":"Question","name":"Quanto acima do valor devo pedir ao vender?","acceptedAnswer":{"@type":"Answer","text":"Em geral 5% a 10% acima do valor que está disposto a aceitar, para ter margem de negociação. Pedir muito acima do mercado afasta visitas e deixa a casa parada."}},
+    {"@type":"Question","name":"Isto é uma avaliação oficial?","acceptedAnswer":{"@type":"Answer","text":"Não. É uma estimativa de mercado com base em dados públicos. Avaliações para crédito são feitas por peritos avaliadores contratados pelo banco."}}
+  ]}
+  </script>
+  <script>window.gtag=window.gtag||function(){};</script>
+  <style>
+    :root {
+      --bg:#f0f2f5; --card:#fff; --border:#e4e7ec;
+      --text:#111827; --muted:#6b7280; --muted2:#9ca3af;
+      --accent:#111827; --green:#059669; --red:#dc2626; --amber:#d97706;
+      --blue:#2563eb; --purple:#7c3aed; --teal:#0d9488;
+      --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.04);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
+
+    header{background:var(--bg);max-width:1280px;margin:0 auto;padding:20px 28px 0}
+    .header-inner{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 20px 18px;box-shadow:var(--shadow)}
+    .header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+    .header-title{font-size:1.55rem;font-weight:900;letter-spacing:.03em;text-transform:uppercase;color:var(--text);line-height:1.1;margin:0}
+    .header-subtitle{font-size:.72rem;color:var(--muted);margin-top:4px;letter-spacing:.01em}
+    .navbar-brand{font-weight:900;font-size:.95rem;letter-spacing:.03em;text-transform:uppercase;color:var(--text);text-decoration:none;white-space:nowrap}
+    .navbar-brand span{color:#2563eb}
+    .navbar-links{display:flex;gap:2px}
+    .navbar-link{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:7px;font-size:.78rem;font-weight:600;color:var(--muted);text-decoration:none;transition:background .15s,color .15s;white-space:nowrap}
+    .navbar-link:hover{background:var(--bg);color:var(--text)}
+    .navbar-link.active{background:rgba(37,99,235,.10);color:#2563eb}
+    .navbar-link .nav-icon{font-size:.9rem}
+    .nav-label-short{display:none}
+
+    main{max-width:1280px;margin:0 auto;padding:24px 28px}
+    section{margin-bottom:28px}
+    h2{font-size:.9rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text);margin-bottom:12px}
+    h2 em{font-style:normal;font-weight:400;color:var(--muted)}
+    .card{background:var(--card);border-radius:10px;padding:20px 22px;box-shadow:var(--shadow);border:1px solid var(--border)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+    .notice{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px 14px;font-size:.74rem;color:#1e3a8a;margin-bottom:14px;line-height:1.6}
+
+    label{display:block;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:5px}
+    textarea,input,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+    textarea{min-height:130px;resize:vertical;font-size:14px;line-height:1.45}
+    textarea:focus,input:focus,select:focus{outline:2px solid rgba(37,99,235,.35);border-color:var(--blue)}
+    .field{margin-bottom:12px;position:relative}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:8px;border:none;font-size:.85rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%}
+    .btn:hover{opacity:.9}
+    .btn-sec{background:#e9ebee;color:var(--text)}
+    .hint{font-size:.68rem;color:var(--muted);margin-top:6px;line-height:1.5}
+    .parse-msg{font-size:.72rem;margin-top:8px;padding:8px 10px;border-radius:6px;display:none;line-height:1.5}
+    .parse-ok{background:#ecfdf5;color:#065f46;display:block}
+    .parse-warn{background:#fffbeb;color:#92400e;display:block}
+
+    details.chars{margin:4px 0 14px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:#fafbfc}
+    details.chars summary{cursor:pointer;font-weight:700;font-size:.8rem;color:var(--text)}
+    details.chars summary small{font-weight:500;color:var(--muted)}
+    details.chars[open] summary{margin-bottom:10px}
+    .suggest{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);z-index:50;max-height:240px;overflow:auto;display:none}
+    .suggest div{padding:9px 12px;cursor:pointer;font-size:.82rem;border-bottom:1px solid #f3f4f6}
+    .suggest div:hover,.suggest div.sel{background:#eff6ff}
+    .suggest small{color:var(--muted)}
+
+    /* RESULT */
+    #result{display:none}
+    .verdict{border-radius:10px;padding:18px 20px;margin-bottom:14px;color:#fff}
+    .v-below{background:linear-gradient(135deg,#059669,#047857)}
+    .v-fair{background:linear-gradient(135deg,#2563eb,#1d4ed8)}
+    .v-above{background:linear-gradient(135deg,#d97706,#b45309)}
+    .v-high{background:linear-gradient(135deg,#dc2626,#b91c1c)}
+    .verdict-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+    .verdict-big{font-size:2.2rem;font-weight:900;line-height:1.1;margin:4px 0}
+    .verdict-sub{font-size:.82rem;opacity:.95;line-height:1.5}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+    .kpi{background:#f9fafb;border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+    .kpi-l{font-size:.56rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+    .kpi-v{font-size:1.1rem;font-weight:800}
+    .kpi-s{font-size:.62rem;color:var(--muted2);margin-top:2px}
+
+    .gauge{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,#059669 0%,#059669 22%,#2563eb 28%,#2563eb 47%,#d97706 53%,#d97706 66%,#dc2626 72%,#dc2626 100%);margin:26px 0 4px}
+    .gauge-marker{position:absolute;top:-7px;width:4px;height:26px;background:var(--text);border-radius:2px;transform:translateX(-50%)}
+    .gauge-marker span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:.66rem;font-weight:800;white-space:nowrap}
+    .gauge-ticks{position:relative;height:16px;font-size:.58rem;color:var(--muted2)}
+    .gauge-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+    .gauge-ticks span:first-child{transform:none}
+    .gauge-ticks span:last-child{transform:translateX(-100%)}
+
+    table{width:100%;border-collapse:collapse;font-size:.78rem}
+    th,td{padding:7px 8px;border-bottom:1px solid #f3f4f6;text-align:left}
+    th{font-size:.58rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+    td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+    tr.used td{background:#eff6ff}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .cta{display:block;text-decoration:none;text-align:center}
+
+    .prose{font-size:.82rem;line-height:1.7;color:#374151}
+    .prose h3{font-size:.85rem;margin:14px 0 4px;color:var(--text)}
+    .prose ul{padding-left:18px}
+    .src{font-size:.6rem;color:var(--muted2);margin-top:10px}
+
+    footer{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;font-size:.63rem;color:var(--muted2);border-top:1px solid var(--border);max-width:1280px;margin:8px auto 0}
+
+                            
+    @media(max-width:900px){.grid2{grid-template-columns:1fr}}
+    @media(max-width:600px){
+      header{padding:12px 12px 0}
+      main{padding:16px 12px}
+      .header-top{flex-direction:column;align-items:flex-start;gap:8px}
+      .header-title{font-size:1.15rem}
+      footer{padding:10px 14px;flex-wrap:wrap;gap:4px}
+      .navbar-brand{font-size:.85rem}
+      .navbar-links{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+      .navbar-link{flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 6px;border-radius:10px;font-size:.7rem;min-height:54px;background:var(--bg);border:1px solid var(--border);text-align:center;white-space:normal}
+      .navbar-link.active{background:rgba(37,99,235,.10);border-color:rgba(37,99,235,.25);color:#2563eb}
+      .navbar-link .nav-icon{font-size:1.3rem}
+      .navbar-link:last-child:nth-child(odd){grid-column:1 / -1}
+      .nav-label-full{display:none}
+      .nav-label-short{display:inline}
+      .card{padding:16px}
+      .kpis{grid-template-columns:1fr 1fr}
+      .verdict-big{font-size:1.8rem}
+    }
+
+    .mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+    .mode-switch a{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:10px;border:1px solid var(--border);background:var(--card);text-decoration:none;color:var(--muted);font-weight:800;font-size:.9rem;box-shadow:var(--shadow)}
+    .mode-switch a small{font-weight:500;font-size:.72rem;color:var(--muted2)}
+    .mode-switch a.on{border-color:rgba(37,99,235,.45);background:rgba(37,99,235,.08);color:#2563eb}
+    .range-wrap{margin:6px 0 4px}
+    .range-bar{position:relative;height:12px;border-radius:6px;background:#e5e7eb;margin:26px 0 6px}
+    .range-fill{position:absolute;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#93c5fd,#2563eb,#93c5fd)}
+    .range-lbl{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);font-weight:600}
+  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#F3ECDD;--card:#FBF7EE;--border:#1C1A17;--text:#1C1A17;--muted:#4A453D;--muted2:#6B655B;--accent:#9B1C1C;--blue:#9B1C1C;--shadow:none}
+body{font-family:'Libre Baskerville',Georgia,serif;font-size:15px;background:#F3ECDD}
+.card{border-radius:0;border:1px solid #1C1A17;background:#FBF7EE}
+h2{font-family:'Courier Prime',monospace;letter-spacing:.08em}
+label,.hint,.src{font-family:'Courier Prime',monospace}
+.btn{border-radius:0;background:#1C1A17;color:#F3ECDD;font-family:'Courier Prime',monospace;text-transform:uppercase;letter-spacing:.08em}
+.btn-sec{background:#E8DFCC;color:#1C1A17}
+textarea,input,select{border-radius:0;border-color:#1C1A17;background:#FFFDF7}
+textarea:focus,input:focus,select:focus{outline:2px solid rgba(155,28,28,.35);border-color:#9B1C1C}
+.mode-switch a{border-radius:0;border-color:#1C1A17;background:#FBF7EE;box-shadow:none;font-family:'Playfair Display',serif;font-size:1.05rem;color:#1C1A17}
+.mode-switch a.on{border:2px solid #9B1C1C;background:#F6E9E2;color:#9B1C1C}
+.notice{background:#FBF7EE;border:1px dashed #1C1A17;color:#1C1A17;border-radius:0}
+details.chars{border-radius:0;border-color:#1C1A17;background:#FFFDF7}
+.mast{max-width:1140px;margin:0 auto;padding:0 24px}
+.mast-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #1C1A17;font-family:'Courier Prime',monospace;font-size:14px}
+.mast-top a{color:#1C1A17;text-decoration:none}
+.mast-brand{font-family:'Playfair Display',serif;font-weight:900;font-size:26px}
+.mast-nav{display:flex;flex-wrap:wrap;gap:8px 28px;text-transform:uppercase;letter-spacing:.08em}
+.mast h1{font-family:'Playfair Display',serif;font-weight:900;font-size:54px;line-height:1.05;margin:22px 0 8px}
+.mast p.sub{font-style:italic;font-size:18px;margin:0 0 18px;padding-bottom:18px;border-bottom:4px double #1C1A17}
+main{max-width:1140px}
+footer.site{max-width:1140px;margin:0 auto;padding:20px 24px 32px;border-top:4px double #1C1A17;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:'Courier Prime',monospace;font-size:14px}
+footer.site a{color:#1C1A17}
+@media (max-width:640px){.mast h1{font-size:36px}}
+</style></head>
+<body>
+
+<div class="mast">
+  <div class="mast-top">
+    <a class="mast-brand" href="/">O Preço das Casas</a>
+    <nav class="mast-nav"><a href="/comprar">Comprar</a><a href="/vender">Vender</a><a href="/#zonas">Preços por zona</a><a href="/mapa-precos-casas">Mapas</a></nav>
+  </div>
+  <h1>Quanto vale a minha casa?</h1>
+  <p class="sub">Estimativa do valor, preço de anúncio sugerido e conselhos para vender · dados do INE</p>
+</div>
+
+<main>
+  <nav class="mode-switch" aria-label="Comprar ou vender">
+    <a href="/comprar">🔍 Vou comprar<small>Este preço é justo?</small></a>
+    <a class="on" href="/vender">🏷️ Vou vender<small>Quanto vale a minha casa?</small></a>
+  </nav>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>A sua casa</h2>
+      <form id="form" autocomplete="off">
+        <div class="field">
+          <label for="zona">Freguesia ou concelho</label>
+          <input id="zona" type="text" placeholder="Comece a escrever… ex. Arroios, Matosinhos, Albufeira"/>
+          <div class="suggest" id="suggest"></div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="area">Área (m²)</label>
+            <input id="area" type="text" inputmode="decimal" placeholder="85"/>
+            <select id="area-tipo" style="margin-top:6px;font-size:13px;padding:6px 8px">
+              <option value="b">Área bruta (caderneta / anúncio)</option>
+              <option value="u">Área útil (convertemos)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tipo">Tipo de casa</label>
+            <select id="tipo">
+              <option value="ap">Apartamento</option>
+              <option value="mo">Moradia</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="tipologia">Tipologia</label>
+            <select id="tipologia">
+              <option value="">Não sei / outra</option>
+              <option value="1">T0 ou T1</option>
+              <option value="2">T2</option>
+              <option value="3">T3</option>
+              <option value="4">T4 ou mais</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="estado">Casa</label>
+            <select id="estado">
+              <option value="e">Usada</option>
+              <option value="nv">Nova / nunca habitada</option>
+            </select>
+          </div>
+        </div>
+        <div id="caracteristicas"></div>
+        <button class="btn" type="submit">🏷️ Estimar o valor</button>
+        <button class="btn btn-sec" type="button" id="btn-reset" style="margin-top:8px">↺ Limpar dados</button>
+        <div id="form-msg" class="parse-msg"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Como estimamos</h2>
+      <div class="notice" style="margin-bottom:0">Usamos o <strong>preço mediano por m² das casas efetivamente vendidas</strong> na sua freguesia ou concelho (INE, escrituras dos últimos 12 meses) — não os preços pedidos nos portais, que costumam ser mais altos. O INE mede o preço por m² de <strong>área bruta privativa</strong> (a da caderneta predial); se só souber a área útil, convertemos.<br><br>O resultado é uma <strong>estimativa de mercado</strong>, não uma avaliação oficial: estado de conservação, andar, vista, exposição solar, garagem ou exterior podem pôr a sua casa acima ou abaixo da mediana.</div>
+    </div>
+  </section>
+
+  <section id="result">
+    <div class="card">
+      <div class="verdict v-fair">
+        <div class="verdict-label">Valor de mercado estimado</div>
+        <div class="verdict-big" id="v-big"></div>
+        <div class="verdict-sub" id="v-sub"></div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-l">Preço de anúncio sugerido</div><div class="kpi-v" id="k-list"></div><div class="kpi-s" id="k-list-s"></div></div>
+        <div class="kpi"><div class="kpi-l">Referência da zona / m²</div><div class="kpi-v" id="k-ref"></div><div class="kpi-s" id="k-ref-s"></div></div>
+        <div class="kpi"><div class="kpi-l">Evolução na zona</div><div class="kpi-v" id="k-yoy"></div><div class="kpi-s" id="k-yoy-s"></div></div>
+      </div>
+
+      <div class="range-wrap">
+        <div class="range-bar"><div class="range-fill" id="range-fill"></div><div class="gauge-marker" id="mk-list"><span>Anúncio</span></div></div>
+        <div class="range-lbl"><span id="r-lo"></span><span id="r-mid"></span><span id="r-hi"></span></div>
+        <p class="hint" style="margin-top:8px">A barra vai de −10% da mediana da zona até ao preço de anúncio; a parte azul é o intervalo provável da sua casa, já com as características indicadas (garagem, piscina, vista, época de construção, certificado energético…).</p>
+      </div>
+
+      <h2 style="margin-top:18px">Referências do INE para esta zona <em id="periodo"></em></h2>
+      <table>
+        <thead><tr><th>Referência</th><th style="text-align:right">€/m²</th><th style="text-align:right" id="ref-head">A sua casa</th></tr></thead>
+        <tbody id="ref-table"></tbody>
+      </table>
+      <p class="src" id="note"></p>
+
+      <h2 style="margin-top:18px">Contas rápidas da venda <em>· ilustrativo</em></h2>
+      <table>
+        <tbody id="costs"></tbody>
+      </table>
+      <p class="src">Comissão de mediação habitual entre 4% e 6% + IVA — é negociável. Se tem crédito habitação, conte com o distrate da hipoteca e eventual comissão de reembolso antecipado. Mais-valias em IRS: confirme a sua situação com um contabilista (há isenções, por exemplo, em caso de reinvestimento em habitação própria e permanente).</p>
+
+      <div class="actions">
+        <button class="btn btn-sec" id="btn-share" type="button">🔗 Copiar link do resultado</button>
+        <a class="btn cta" href="contactos.html">📩 Vai vender? Fale connosco</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card prose">
+    <h2>Dicas para vender a sua casa</h2>
+
+    <h3>1. Peça um pouco acima — mas pouco</h3>
+    <p>Anuncie <strong>5% a 10% acima do valor que está disposto a aceitar</strong>: quase todos os compradores fazem contraproposta e precisa de margem para negociar. Mais do que isso costuma sair caro — uma casa muito acima do mercado recebe poucas visitas, fica meses no portal e o anúncio "queima": quando baixar o preço, os compradores já desconfiam. Lembre-se de que hoje os compradores comparam com os preços reais de venda (como os deste site).</p>
+
+    <h3>2. Use os filtros dos portais a seu favor</h3>
+    <p>Os compradores pesquisam com limites redondos ("até 300 000 €", "até 350 000 €"). Uma casa a <strong>349 000 €</strong> aparece em muito mais pesquisas do que a mesma casa a 352 000 €. Por isso a nossa sugestão de preço fica sempre logo abaixo de um valor redondo.</p>
+
+    <h3>3. Decida o seu valor mínimo antes das visitas</h3>
+    <p>Escreva o valor abaixo do qual não vende e o prazo que tem. Com isso definido, não aceita a primeira proposta à pressa nem rejeita uma boa por orgulho. Uma proposta firme com crédito pré-aprovado pode valer mais do que uma ligeiramente mais alta mas incerta.</p>
+
+    <h3>4. Prepare a casa (é o que mais rende por euro gasto)</h3>
+    <ul>
+      <li>Pequenas reparações: torneiras a pingar, portas que não fecham, rodapés, silicones.</li>
+      <li>Pintura em tons neutros e casa arrumada e despersonalizada — o comprador tem de se imaginar lá.</li>
+      <li>Muita luz: estores abertos, lâmpadas a funcionar, visitas de dia.</li>
+      <li><strong>Fotografias com luz natural</strong> (idealmente profissionais) e uma planta — são o que decide se há visita.</li>
+    </ul>
+
+    <h3>5. Tenha os documentos em dia</h3>
+    <ul>
+      <li><strong>Certificado energético</strong> — obrigatório para anunciar; sem ele há coimas.</li>
+      <li>Caderneta predial urbana e certidão permanente do registo predial (atualizadas).</li>
+      <li>Licença de utilização (dispensada em edifícios anteriores a 1951) e ficha técnica da habitação (casas licenciadas depois de 2004).</li>
+      <li><strong>Declaração do condomínio</strong> com os encargos e eventuais dívidas — exigida na escritura.</li>
+      <li>Se tem crédito: declaração de dívida do banco e, depois, o distrate da hipoteca.</li>
+    </ul>
+
+    <h3>6. Agência ou vender sozinho?</h3>
+    <p>Uma agência traz compradores, filtra visitas e trata da papelada, mas custa normalmente 4% a 6% + IVA. Compare várias, negocie a comissão e leia bem o contrato: em <strong>exclusividade</strong> só aquela agência vende (e cobra mesmo que encontre o comprador sozinho, em muitos contratos); em regime <strong>aberto</strong> pode ter várias. Peça sempre o preço de venda que propõem justificado com vendas reais da zona.</p>
+
+    <h3>7. Proposta aceite? CPCV primeiro</h3>
+    <p>Antes da escritura assina-se normalmente um contrato-promessa de compra e venda (CPCV) com um sinal — muitas vezes 10% a 20% do preço. Defina prazos claros para a escritura e o que acontece se o crédito do comprador não for aprovado.</p>
+
+    <h3>8. Sem visitas em 4 a 6 semanas? Reveja o preço</h3>
+    <p>Se o anúncio tem muitas visualizações mas poucas visitas, o problema é quase sempre o preço (ou as fotos). Ajuste cedo, num só passo, em vez de várias pequenas descidas.</p>
+
+    <p class="src">As dicas são informação geral e não substituem aconselhamento jurídico ou fiscal.</p>
+    <p class="src" id="fonte">Fonte: INE, Estatísticas de preços da habitação ao nível local.</p>
+  </section>
+</main>
+
+
+<footer class="site">
+  <span>© 2026 O Preço das Casas · precodascasas.pt · Fonte: INE</span>
+  <span><a href="/privacidade">Privacidade</a> · Não é uma avaliação oficial</span>
+</footer>
+
+
+<script src="/js/casas.js?v=202612151800"></script>
+<script>
+CASAS.mountChars('caracteristicas');
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const fmtEur = v => Math.round(v).toLocaleString('pt-PT') + ' €';
+  const fmtPct = v => { const r = Math.round(v * 100); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r) + '%'; };
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
+  const TIP = { '1': 'T0 ou T1', '2': 'T2', '3': 'T3', '4': 'T4 ou mais' };
+
+  let DATA = null, ZONES = [], selected = null;
+
+  // ───────── Dados ─────────
+  fetch('/data/habitacao.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => {
+      DATA = d;
+      for (const [cod, g] of Object.entries(d.geos)) {
+        const mun = g.m ? d.geos[g.m] : null;
+        if (g.l === 6 && g.m && !mun) continue;
+        ZONES.push({
+          cod, g, mun,
+          label: g.l === 6 ? g.n : g.n + ' (concelho)',
+          sub: g.l === 6 ? (mun ? mun.n : '') : 'concelho',
+          key: norm(g.n),
+          parts: g.l === 6 ? norm(g.n).split(/,| e /).map(s => s.replace(/^(uniao das freguesias de|uniao de freguesias de) /, '').trim()).filter(s => s.length >= 4 && !(mun && s === norm(mun.n))) : []
+        });
+      }
+      $('fonte').textContent = 'Fonte: ' + d.fonte + '. Último período: ' + d.periodo + '. Atualizado automaticamente a partir do INE.';
+      try { loadFromUrl(); } catch (e) { console.error(e); }
+    })
+    .catch(() => {
+      showMsg('form-msg', 'warn', 'Os dados do INE ainda não estão disponíveis. Tente novamente dentro de alguns minutos.');
+    });
+
+  function showMsg(id, kind, html) {
+    const el = $(id);
+    el.className = 'parse-msg ' + (kind === 'ok' ? 'parse-ok' : 'parse-warn');
+    el.innerHTML = html;
+  }
+
+  // ───────── Autocomplete ─────────
+  const zonaIn = $('zona'), sug = $('suggest');
+  let sugItems = [], sugIdx = -1;
+  zonaIn.addEventListener('input', () => {
+    selected = null;
+    const q = norm(zonaIn.value);
+    if (!q || !ZONES.length) { sug.style.display = 'none'; return; }
+    sugItems = ZONES
+      .map(z => {
+        const i = z.key.indexOf(q);
+        let score = i === 0 ? 0 : i > 0 ? 1 : (z.parts.some(p => p.startsWith(q)) ? 1.5 : (z.mun && norm(z.mun.n).startsWith(q) ? 3 : 99));
+        if (score < 99 && z.g.l === 5) score -= 0.2;
+        return { z, score };
+      })
+      .filter(x => x.score < 50)
+      .sort((a, b) => a.score - b.score || a.z.key.length - b.z.key.length)
+      .slice(0, 12).map(x => x.z);
+    sugIdx = -1;
+    renderSug();
+  });
+  zonaIn.addEventListener('keydown', e => {
+    if (sug.style.display !== 'block') return;
+    if (e.key === 'ArrowDown') { sugIdx = Math.min(sugIdx + 1, sugItems.length - 1); renderSug(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { sugIdx = Math.max(sugIdx - 1, 0); renderSug(); e.preventDefault(); }
+    else if (e.key === 'Enter' && sugIdx >= 0) { pickZone(sugItems[sugIdx]); e.preventDefault(); }
+  });
+  document.addEventListener('click', e => { if (!sug.contains(e.target) && e.target !== zonaIn) sug.style.display = 'none'; });
+  function renderSug() {
+    if (!sugItems.length) { sug.style.display = 'none'; return; }
+    sug.innerHTML = sugItems.map((z, i) =>
+      `<div data-i="${i}" class="${i === sugIdx ? 'sel' : ''}">${esc(z.g.n)} <small>· ${esc(z.sub)}</small></div>`).join('');
+    sug.style.display = 'block';
+    sug.querySelectorAll('div').forEach(d => d.addEventListener('click', () => pickZone(sugItems[+d.dataset.i])));
+  }
+  function pickZone(z) {
+    selected = z;
+    zonaIn.value = z.g.l === 6 ? `${z.g.n} (${z.sub})` : z.label;
+    sug.style.display = 'none';
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+
+  const toNum = s => {
+    s = String(s).replace(/[\s  ]/g, '');
+    if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(,\d{3})+$/.test(s)) s = s.replace(/,/g, '');
+    else s = s.replace(',', '.');
+    return parseFloat(s);
+  };
+  const r5k = v => Math.round(v / 5000) * 5000;
+
+  // Preço de anúncio: ~7% acima da estimativa, logo abaixo de um valor "redondo" dos filtros
+  function listingPrice(v) {
+    const target = v * 1.07;
+    const step = target >= 500000 ? 50000 : target >= 150000 ? 25000 : 10000;
+    let ceil = Math.ceil(target / step) * step;           // limiar de filtro acima
+    let p = ceil - (ceil >= 100000 ? 1000 : 500);           // ex. 349 000
+    if (p > v * 1.12) p = Math.round(target / 1000) * 1000;  // limiar demasiado longe → arredonda ao milhar
+    return p;
+  }
+
+  function compute(z, area, tip, estado, tipo) {
+    const g = z.g, munG = g.m ? DATA.geos[g.m] : null;
+    const where = g.l === 6 ? g.n : 'concelho de ' + g.n;
+    const refs = [];
+    const add = (label, v, src) => v && refs.push({ label, v, src });
+    add('Todas as casas · ' + where, g.t, 't');
+    add('Casas usadas · ' + where, g.e, 'e');
+    add('Casas novas · ' + where, g.nv, 'nv');
+    add('Apartamentos · ' + where, g.ap, 'ap');
+    if (tip && g.tp && g.tp[tip]) add(TIP[tip] + ' · ' + where, g.tp[tip], 'tp');
+    if (munG && munG.t) refs.push({ label: 'Todas as casas · concelho de ' + munG.n, v: munG.t, src: 'mun' });
+    const av = CASAS.avalFor(DATA, z, tipo);
+    if (av) refs.push(av);
+    const main = CASAS.pickMain(refs, tipo, estado, av, { g, mun: munG, where, tip });
+    return { refs, main, munG, av };
+  }
+
+  function render(z, area, tip, estado, tipo) {
+    const r = compute(z, area, tip, estado, tipo);
+    if (!r.main) { showMsg('form-msg', 'warn', 'O INE não publica valores para esta zona (poucas vendas). Experimente o concelho.'); return; }
+    $('form-msg').className = 'parse-msg';
+    const g = z.g, adj = CASAS.adjust(tipo, estado), adjusted = adj.items.length > 0;
+    const med = r.main.v * area;                       // valor à mediana da zona
+    const v = med * adj.f, lo = v * 0.9, hi = v * 1.1, list = listingPrice(v);   // × Π exp(β) das características
+
+    $('v-big').textContent = fmtEur(r5k(v));
+    $('v-sub').textContent = 'Intervalo provável: ' + fmtEur(r5k(lo)) + ' – ' + fmtEur(r5k(hi)) + ' · ' + Math.round(area) + ' m² brutos' + ($('area-tipo').value === 'u' ? ' (≈ ' + $('area').value + ' m² úteis ÷ 0,85)' : '') + ' × ' + fmtEur(r.main.v) + '/m²'
+      + (adjusted ? ' × características ' + ((adj.f >= 1 ? '+' : '−') + Math.abs((adj.f - 1) * 100).toFixed(1).replace('.', ',') + '%') + (adj.capped ? ' (limitado)' : '') + ' (' + CASAS.describe(adj) + ')' : ' · indique as características da casa para afinar');
+    $('k-list').textContent = fmtEur(list);
+    $('k-list-s').textContent = fmtPct(list / v - 1) + ' acima da estimativa · margem para negociar';
+    $('k-ref').textContent = fmtEur(r.main.v);
+    $('k-ref-s').textContent = r.main.label;
+    if (g.ta) {
+      const y = g.t / g.ta - 1;
+      $('k-yoy').textContent = fmtPct(y) + ' num ano';
+      $('k-yoy-s').textContent = 'mediana da zona, ' + (DATA.periodo_ant || 'ano anterior') + ' → ' + DATA.periodo;
+    } else { $('k-yoy').textContent = '—'; $('k-yoy-s').textContent = 'sem dados do ano anterior'; }
+
+    // barra: lo..hi(+10%) com marcador do preço de anúncio
+    const fLo = Math.min(med * 0.9, lo), fHi = Math.max(med * 1.1, hi);
+    const min = fLo * 0.95, max = Math.max(fHi, list) * 1.03, pct = x => Math.max(0, Math.min(100, (x - min) / (max - min) * 100));
+    $('range-fill').style.left = pct(lo) + '%'; $('range-fill').style.width = (pct(hi) - pct(lo)) + '%';
+    $('mk-list').style.left = pct(list) + '%';
+    $('r-lo').textContent = fmtEur(r5k(fLo)); $('r-mid').textContent = (adjusted ? 'estimativa ' + fmtEur(r5k(v)) : 'mediana ' + fmtEur(r5k(med))); $('r-hi').textContent = fmtEur(r5k(fHi));
+
+    $('periodo').textContent = '· vendas nos 12 meses até ao ' + DATA.periodo;
+    $('ref-head').textContent = adjusted ? 'A sua casa (ajustado)' : 'A sua casa';
+    $('ref-table').innerHTML = (r.refs.includes(r.main) ? r.refs : [r.main, ...r.refs]).map(x =>
+      `<tr class="${x === r.main ? 'used' : ''}"><td>${esc(x.label)}${x === r.main ? ' ✓' : ''}</td><td class="num">${fmtEur(x.v)}</td><td class="num">${fmtEur(r5k(x.v * area * adj.f))}</td></tr>`).join('');
+    $('note').textContent = 'Valores do INE tal como publicados.'
+      + (r.main.src === 'comb' ? ' A referência parte da mediana de todas as casas e aplica as diferenças que o INE publica para a mesma zona (apartamentos, novas/usadas, tipologia).' + (r.main.mun ? ' ¹ rácio do concelho (a freguesia não tem esse valor).' : '') : '')
+      + (tipo === 'mo' && r.main.src === 'av' ? ' Para moradias usamos a avaliação bancária de moradias do concelho, porque o INE não publica preços de venda só de moradias (área bruta privativa).' : '')
+      + (tipo === 'mo' && r.main.src !== 'av' ? ' O INE não publica preços só de moradias — a mediana inclui apartamentos; moradias costumam ter preço por m² diferente.' : '')
+      + (r.av ? ' A avaliação bancária é feita pelos peritos dos bancos nos pedidos de crédito (' + r.av.mes + ').' : '')
+      + (adjusted ? ' Ajuste das características: Evangelista (2019, tese, Univ. Évora) e Evangelista et al. (2020, Energy Economics) — 256 mil escrituras em Portugal 2009–2013.' + (adj.items.some(i => i.aprox) ? ' * valor estimado noutro segmento (aproximação).' : '') + (adj.items.some(i => i.es) ? ' † andar, terraço/varanda e exposição: estimativa própria com 188 mil anúncios de venda em Madrid, Barcelona e Valência (idealista18, 2018) — preços pedidos, aproximação.' : '') : '')
+      + (tipo === 'ap' && !(r.main.fat || []).some(x => x.k === 'ap') && !g.ap ? ' O INE não publica preços só de apartamentos para esta zona — usámos todas as casas.' : '');
+
+    const com = v * 0.05 * 1.23;
+    $('costs').innerHTML = [
+      ['Valor de venda estimado', fmtEur(r5k(v))],
+      ['Comissão de agência (exemplo: 5% + IVA)', '− ' + fmtEur(Math.round(com / 100) * 100)],
+      ['Fica para si, antes de crédito e impostos', fmtEur(r5k(v - com))]
+    ].map(([a, b], i) => `<tr${i === 2 ? ' class="used"' : ''}><td>${a}</td><td class="num">${b}</td></tr>`).join('');
+
+    $('result').style.display = 'block';
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const p = new URLSearchParams({ z: z.cod, a: toNum($('area').value), at: $('area-tipo').value, e: estado, k: tipo });
+    if (tip) p.set('t', tip);
+    CASAS.toParams(p);
+    history.replaceState(null, '', '?' + p.toString());
+    gtag('event', 'vendedor_resultado', { zona: g.n, nivel: g.l });
+  }
+
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!DATA) { showMsg('form-msg', 'warn', 'Ainda a carregar os dados do INE…'); return; }
+    if (!selected) { const q = norm(zonaIn.value.replace(/\(.*\)/, '')); selected = ZONES.find(z => z.key === q) || null; }
+    const area = CASAS.areaBruta(toNum($('area').value.replace(/m²|m2/gi, '').trim()), $('area-tipo').value);
+    const miss = [];
+    if (!selected) miss.push('escolha a freguesia ou concelho na lista');
+    if (!(area >= 10 && area <= 3000)) miss.push('indique a área');
+    if (miss.length) { showMsg('form-msg', 'warn', 'Falta: ' + miss.join(' · ')); return; }
+    render(selected, area, $('tipologia').value, $('estado').value, $('tipo').value);
+  });
+
+  function loadFromUrl() {
+    const p = new URLSearchParams(location.search);
+    const z = ZONES.find(x => x.cod === p.get('z'));
+    if (!z) return;
+    pickZone(z);
+    $('area').value = (p.get('a') || '').replace('.', ',');
+    $('area-tipo').value = p.get('at') === 'u' ? 'u' : 'b';
+    $('tipologia').value = p.get('t') || '';
+    $('estado').value = p.get('e') === 'nv' ? 'nv' : 'e';
+    $('tipo').value = p.get('k') === 'mo' ? 'mo' : 'ap';
+    CASAS.fromParams(p);
+    const area = CASAS.areaBruta(+p.get('a'), $('area-tipo').value);
+    if (area) render(z, area, $('tipologia').value, $('estado').value, $('tipo').value);
+  }
+
+  $('btn-reset').addEventListener('click', () => {
+    $('form').reset();
+    if ($('ad-text')) $('ad-text').value = '';
+    zonaIn.value = ''; selected = null; sug.style.display = 'none';
+    ['form-msg', 'parse-msg'].forEach(id => { const el = $(id); if (el) { el.className = 'parse-msg'; el.innerHTML = ''; } });
+    const d = document.querySelector('details.chars'); if (d) d.open = false;
+    $('result').style.display = 'none';
+    history.replaceState(null, '', location.pathname);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  $('btn-share').addEventListener('click', () => {
+    const url = location.href;
+    const done = () => { $('btn-share').textContent = '✓ Link copiado'; setTimeout(() => $('btn-share').textContent = '🔗 Copiar link do resultado', 2000); };
+    if (navigator.share && /Mobi/i.test(navigator.userAgent)) navigator.share({ title: 'Quanto vale a minha casa?', url }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => prompt('Copie o link:', url));
+  });
+})();
+
+
+</script>
+</body>
+</html>
+
