@@ -4,6 +4,7 @@ Site estático (GitHub Pages + Cloudflare). Sem build: os ficheiros HTML são se
 
 ## Páginas
 - `index.html` — homepage (estilo "jornal", old school). A pesquisa leva às páginas de cidade ou a `/comprar?zq=…`
+- `precos-por-zona.html` — índice das zonas (cartões com €/m² lidos de `data/habitacao.json` no build + pesquisa → `/comprar?zq=`); todos os links "Preços por zona" apontam para aqui
 - `comprar.html` — "Este preço é justo?" (cola-se o anúncio; parsing no browser)
 - `vender.html` — "Quanto vale a minha casa?"
 - `preco-casas-{lisboa,porto,braga,guimaraes,algarve}.html` — páginas SEO por zona (valores fixos do INE, 2.º trim. 2026)
@@ -14,6 +15,10 @@ Site estático (GitHub Pages + Cloudflare). Sem build: os ficheiros HTML são se
 - As páginas foram geradas a partir do canvas de design (artefacto "Preço das Casas — 3 homepages") e das ferramentas do repositório `dashboard-economia-portugal` (`avaliador-casas.html`, `quanto-vale-a-minha-casa.html`, `js/casas.js`). Ver o CLAUDE.md desse repositório para a metodologia completa (referência INE × características).
 - **Sempre que mudar `js/casas.js`, atualizar o `?v=` nos `<script src="/js/casas.js?v=...">` de `comprar.html` e `vender.html`.**
 - O script de dados/autocomplete de `comprar.html` e `vender.html` é igual — se mudar um, mudar o outro.
+
+## Telemóvel
+- `mapa-precos-casas.html`: os gráficos largos têm versão de telemóvel (`.cd` desktop / `.cm` telemóvel, troca a 640px), gerada por `/home/claude/mapas/page.py` em `mobile.json`; os `<title>` dos SVG passam a `data-tip` com tooltip JS (toque ou rato)
+- Inputs a 16px no telemóvel (evita o zoom do iOS)
 
 ## Dados
 - `data/habitacao.json` — gerado por `scripts/fetch_habitacao.py` no workflow `update-habitacao.yml` (dias 5, 12 e 20; o INE é trimestral; `workflow_dispatch` força)

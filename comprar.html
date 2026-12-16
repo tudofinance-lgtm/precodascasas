@@ -195,14 +195,22 @@ details.chars{border-radius:0;border-color:#1C1A17;background:#FFFDF7}
 main{max-width:1140px}
 footer.site{max-width:1140px;margin:0 auto;padding:20px 24px 32px;border-top:4px double #1C1A17;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:'Courier Prime',monospace;font-size:14px}
 footer.site a{color:#1C1A17}
-@media (max-width:640px){.mast h1{font-size:36px}}
+@media (max-width:640px){
+.mast{padding:0 16px}.mast h1{font-size:36px}
+.mast-nav{gap:2px 22px}.mast-nav a{display:inline-block;padding:9px 0}.mast p.sub{font-size:16px}
+main{padding:16px 16px !important}
+textarea,input,select{font-size:16px !important}
+.card{font-size:15px}
+.mode-switch a{padding:10px 12px}
+footer.site{padding:20px 16px 32px}
+}
 </style></head>
 <body>
 
 <div class="mast">
   <div class="mast-top">
     <a class="mast-brand" href="/">O Preço das Casas</a>
-    <nav class="mast-nav"><a href="/comprar">Comprar</a><a href="/vender">Vender</a><a href="/#zonas">Preços por zona</a><a href="/mapa-precos-casas">Mapas</a></nav>
+    <nav class="mast-nav"><a href="/comprar">Comprar</a><a href="/vender">Vender</a><a href="/precos-por-zona">Preços por zona</a><a href="/mapa-precos-casas">Mapas</a></nav>
   </div>
   <h1>Este preço é justo?</h1>
   <p class="sub">Compare o preço pedido num anúncio com o preço a que as casas se vendem de facto na zona · dados do INE</p>
@@ -217,7 +225,7 @@ footer.site a{color:#1C1A17}
   <section class="grid2">
     <div class="card">
       <h2>1 · Cole o anúncio</h2>
-      <div class="notice">Abra o anúncio no Idealista, Imovirtual, Casa Sapo ou outro portal, <strong>selecione e copie o texto</strong> (título, preço, área e localização) e cole aqui. Lemos os dados automaticamente — confirme-os ao lado.</div>
+      <div class="notice">Abra o anúncio no Idealista, Imovirtual, Casa Sapo ou outro portal, <strong>selecione e copie o texto</strong> (título, preço, área e localização) e cole aqui. Lemos os dados automaticamente — confirme-os no passo 2.</div>
       <div class="field">
         <label for="ad-text">Texto do anúncio</label>
         <textarea id="ad-text" placeholder="Ex.: Apartamento T2 na Rua Morais Soares, Arroios, Lisboa · 385.000 € · 95 m² área bruta · 2.º andar com elevador · Bom estado"></textarea>
@@ -545,7 +553,7 @@ CASAS.mountChars('caracteristicas');
     if (r.zona) { pickZone(r.zona); found.push('localização'); } else missing.push('localização');
     gtag('event', 'avaliador_parse', { found: found.length, missing: missing.join(',') });
     if (!missing.length) {
-      showMsg('parse-msg', 'ok', '✓ Encontrámos ' + found.join(', ') + '. Confirme ao lado e carregue em <strong>Comparar</strong>.' + (r.areaKind === 2 ? '<br>Nota: o anúncio só indica área útil — convertemos para área bruta (÷ 0,85). Se souber a área bruta, corrija.' : ''));
+      showMsg('parse-msg', 'ok', '✓ Encontrámos ' + found.join(', ') + '. Confirme os dados no passo 2 e carregue em <strong>Comparar</strong>.' + (r.areaKind === 2 ? '<br>Nota: o anúncio só indica área útil — convertemos para área bruta (÷ 0,85). Se souber a área bruta, corrija.' : ''));
       if (window.innerWidth < 900) $('form').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
       showMsg('parse-msg', 'warn', (found.length ? '✓ Encontrámos ' + found.join(', ') + '. ' : '') + 'Não conseguimos ler: <strong>' + missing.join(', ') + '</strong> — preencha ao lado.');
