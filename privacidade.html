@@ -14,6 +14,14 @@
 <meta property="og:url" content="https://precodascasas.pt/privacidade">
 <meta property="og:locale" content="pt_PT">
 <meta name="theme-color" content="#F3ECDD">
+<script>
+window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
+var pcC = null; try { pcC = localStorage.getItem('pc_consent'); } catch (e) {}
+gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: pcC === 'yes' ? 'granted' : 'denied'});
+gtag('js', new Date()); gtag('config', 'G-7WF6QY5JQG');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WF6QY5JQG"></script>
+<script src="/js/consent.js?v=1" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F3ECDD}
@@ -66,7 +74,8 @@ footer.site a{color:#1C1A17}
   <p class="sub">O que fazemos (e não fazemos) com os seus dados</p>
 </div><main style="max-width:860px;margin:0 auto;padding:32px 24px;font-size:16px;line-height:1.75">
 <p>O Preço das Casas não pede registo nem guarda dados pessoais. Os dados que escreve nos formulários (texto do anúncio, zona, área, preço) são tratados apenas no seu navegador e não são enviados para nenhum servidor.</p>
-<p>O site não usa cookies de publicidade nem de análise. As letras são carregadas do Google Fonts, que recebe o endereço IP do seu dispositivo para enviar os ficheiros.</p>
+<p>O site não usa cookies de publicidade. Se aceitar, usamos o Google Analytics para contar visitas e perceber que páginas são úteis; sem o seu consentimento, o Google Analytics funciona sem cookies e não guarda identificadores no seu dispositivo. Pode mudar a sua escolha a qualquer momento: <button type="button" onclick="try{localStorage.removeItem('pc_consent')}catch(e){};window.pcConsentShow&&pcConsentShow()" style="font:700 13px 'Courier Prime',monospace;padding:6px 10px;border:1px solid #1C1A17;background:#E8DFCC;cursor:pointer">Alterar consentimento</button></p>
+<p>As letras são carregadas do Google Fonts, que recebe o endereço IP do seu dispositivo para enviar os ficheiros.</p>
 <p>Os preços vêm do Instituto Nacional de Estatística (INE) e são públicos. Os resultados são uma referência de mercado e não substituem uma avaliação oficial.</p>
 <p>Contacto: [O SEU EMAIL]</p>
 </main><footer class="site">

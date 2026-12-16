@@ -24,7 +24,14 @@
     {"@type":"Question","name":"Isto é uma avaliação oficial?","acceptedAnswer":{"@type":"Answer","text":"Não. É uma estimativa de mercado com base em dados públicos. Avaliações para crédito são feitas por peritos avaliadores contratados pelo banco."}}
   ]}
   </script>
-  <script>window.gtag=window.gtag||function(){};</script>
+<script>
+window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
+var pcC = null; try { pcC = localStorage.getItem('pc_consent'); } catch (e) {}
+gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: pcC === 'yes' ? 'granted' : 'denied'});
+gtag('js', new Date()); gtag('config', 'G-7WF6QY5JQG');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WF6QY5JQG"></script>
+<script src="/js/consent.js?v=1" defer></script>
   <style>
     :root {
       --bg:#f0f2f5; --card:#fff; --border:#e4e7ec;

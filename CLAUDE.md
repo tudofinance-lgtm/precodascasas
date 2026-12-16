@@ -19,7 +19,11 @@ Site estático (GitHub Pages + Cloudflare). Sem build: os ficheiros HTML são se
 - `data/habitacao.json` — gerado por `scripts/fetch_habitacao.py` no workflow `update-habitacao.yml` (dias 5, 12 e 20; o INE é trimestral; `workflow_dispatch` força)
 - As páginas de cidade e de mapas têm os números escritos no HTML (não leem o JSON): quando sair um trimestre novo do INE, regenerar essas páginas.
 
+## Analytics e Search Console
+- Google Analytics 4: propriedade "O Preço das Casas (precodascasas.pt)" na conta do WhichBrokr, ID `G-7WF6QY5JQG`; tag em todas as páginas com Consent Mode v2 (por defeito `analytics_storage` negado); banner em `js/consent.js` (escolha guardada em `localStorage.pc_consent`); botão para mudar na página de privacidade
+- Search Console: propriedade de domínio `precodascasas.pt` (verificada por TXT na Cloudflare — não apagar), sitemap submetido
+- DNS na Cloudflare (conta tudofinance@gmail.com): 4 A para GitHub Pages + CNAME www, em "DNS only"; nameservers na Dynadot → courtney/joel.ns.cloudflare.com
+
 ## Ainda por fazer
-- Google Analytics / Search Console próprios (o GA do dashboard foi removido)
 - Imagem para partilha (og:image)
 - Email de contacto na página de privacidade (`[O SEU EMAIL]`)
