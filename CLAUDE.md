@@ -26,4 +26,3 @@ Site estático (GitHub Pages + Cloudflare). Sem build: os ficheiros HTML são se
 
 ## Ainda por fazer
 - Imagem para partilha (og:image)
-- Email de contacto na página de privacidade (`[O SEU EMAIL]`)
