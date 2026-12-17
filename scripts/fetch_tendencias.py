@@ -143,7 +143,7 @@ def main():
     if ok and json.dumps(S, sort_keys=True) == before:
         log.info("Sem dados novos")
     elif ok:
-        data["atualizado" = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        data["atualizado"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
         with open(OUT, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
