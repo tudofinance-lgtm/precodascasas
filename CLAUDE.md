@@ -8,6 +8,7 @@ Site estático (GitHub Pages + Cloudflare). Sem build: os ficheiros HTML são se
 - `comprar.html` — "Este preço é justo?" (cola-se o anúncio; parsing no browser)
 - `vender.html` — "Quanto vale a minha casa?"
 - `preco-casas-{lisboa,porto,braga,guimaraes,algarve}.html` — páginas SEO por zona (valores fixos do INE, 2.º trim. 2026)
+- `tendencias.html` — "Tendências do mercado": crédito à habitação novo, casas vendidas, avaliação bancária e licenças/fogos concluídos, desenhados no browser por `js/tendencias.js` (fonte em /home/claude/tendencias.js, copiada pelo build) a partir de `data/tendencias.json`. Sinal = variação num ano da média móvel e aceleração face a 3 meses antes
 - `mapa-precos-casas.html` — mapas (vendas €/m² e avaliação bancária) e gráficos de transações (INE 0012785, por NUTS II)
 - `privacidade.html`, `404.html`, `sitemap.xml`, `robots.txt`, `CNAME`
 
@@ -23,6 +24,8 @@ Site estático (GitHub Pages + Cloudflare). Sem build: os ficheiros HTML são se
 ## Dados
 - `data/habitacao.json` — gerado por `scripts/fetch_habitacao.py` no workflow `update-habitacao.yml` (dias 5, 12 e 20; o INE é trimestral; `workflow_dispatch` força)
 - As páginas de cidade e de mapas têm os números escritos no HTML (não leem o JSON): quando sair um trimestre novo do INE, regenerar essas páginas.
+
+- `data/tendencias.json` — gerado por `scripts/fetch_tendencias.py` no workflow `update-tendencias.yml` (segundas e quintas; só faz commit se houver dados novos): BPstat 12748357 (novos contratos crédito habitação, M€), INE 0012785 (transações PT: H1/H11/H12), 0012248 (avaliação bancária PT mensal), 0010070 (fogos licenciados, 3 meses móveis), 0003841 (fogos concluídos, trimestral). A página lê o JSON → atualiza sozinha
 
 ## Analytics e Search Console
 - Google Analytics 4: propriedade "O Preço das Casas (precodascasas.pt)" na conta do WhichBrokr, ID `G-7WF6QY5JQG`; tag em todas as páginas com Consent Mode v2 (por defeito `analytics_storage` negado); banner em `js/consent.js` (escolha guardada em `localStorage.pc_consent`); botão para mudar na página de privacidade
