@@ -31,11 +31,15 @@ jobs:
           FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}   # à mão: descarrega sempre
         run: python scripts/fetch_habitacao.py
 
+      - name: Fetch monthly bank valuations (for /minhas-casas)
+        continue-on-error: true
+        run: python scripts/fetch_avaliacao_mensal.py
+
       - name: Commit if changed
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/habitacao.json
+          git add data/habitacao.json data/avaliacao_mensal.json
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
