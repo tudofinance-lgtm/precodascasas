@@ -9,6 +9,7 @@ Site estático (GitHub Pages + Cloudflare). Sem build: os ficheiros HTML são se
 - `vender.html` — "Quanto vale a minha casa?"
 - `preco-casas-{lisboa,porto,braga,guimaraes,algarve}.html` — páginas SEO por zona (valores fixos do INE, 2.º trim. 2026)
 - `tendencias.html` — "Tendências do mercado": crédito à habitação novo, casas vendidas, avaliação bancária e licenças/fogos concluídos, desenhados no browser por `js/tendencias.js` (fonte em /home/claude/tendencias.js, copiada pelo build) a partir de `data/tendencias.json`. Sinal = variação num ano da média móvel e aceleração face a 3 meses antes
+- `minhas-casas.html` — portfólio "As minhas casas": guardado só no navegador (`localStorage.pc_casas` = [{id, nome, q (query string da página Vender), compra:{preco, data}}]); estimativa mensal por casa com `CASAS.estimate` + `CASAS.monthly` (js/casas.js) e `js/minhas-casas.js` (fonte em /home/claude/minhascasas.js). Mensal = R do INE × aval. bancária do concelho (média 3 meses) ÷ média da aval. nos 12 meses da janela do INE; moradias = aval. de moradias; concelhos com <75% de meses → série de Portugal. O bloco "Guardar nas minhas casas" da página Vender é injetado pelo build (`SAVE_JS`)
 - `mapa-precos-casas.html` — mapas (vendas €/m² e avaliação bancária) e gráficos de transações (INE 0012785, por NUTS II)
 - `privacidade.html`, `404.html`, `sitemap.xml`, `robots.txt`, `CNAME`
 
@@ -25,6 +26,7 @@ Site estático (GitHub Pages + Cloudflare). Sem build: os ficheiros HTML são se
 - `data/habitacao.json` — gerado por `scripts/fetch_habitacao.py` no workflow `update-habitacao.yml` (dias 5, 12 e 20; o INE é trimestral; `workflow_dispatch` força)
 - As páginas de cidade e de mapas têm os números escritos no HTML (não leem o JSON): quando sair um trimestre novo do INE, regenerar essas páginas.
 
+- `data/avaliacao_mensal.json` — 36 meses de avaliação bancária (INE 0012248) por concelho e Portugal (t/ap/mo), por `scripts/fetch_avaliacao_mensal.py`, passo do workflow `update-habitacao.yml` (incremental; FORCE refaz tudo)
 - `data/tendencias.json` — gerado por `scripts/fetch_tendencias.py` no workflow `update-tendencias.yml` (segundas e quintas; só faz commit se houver dados novos): BPstat 12748357 (novos contratos crédito habitação, M€), INE 0012785 (transações PT: H1/H11/H12), 0012248 (avaliação bancária PT mensal), 0010070 (fogos licenciados, 3 meses móveis), 0003841 (fogos concluídos, trimestral). A página lê o JSON → atualiza sozinha
 
 ## Analytics e Search Console
